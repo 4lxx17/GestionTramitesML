@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Trámites Municipales</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <h1>Sistema de Gestión de Trámites Municipales</h1>
+
+    <h2>Registrar Trámite</h2>
+
+    <form id="formulario">
+        <label>Nombre del ciudadano:</label><br>
+        <input type="text" id="nombre" required><br><br>
+
+        <label>Tipo de trámite:</label><br>
+        <input type="text" id="tramite" required><br><br>
+
+        <label>Descripción:</label><br>
+        <textarea id="descripcion" required></textarea><br><br>
+
+        <button type="submit">Registrar</button>
+    </form>
+    <h2>Consultar Expediente</h2>
+    <input type="text" id="buscarCodigo" placeholder="Ingrese el código">
+    <button onclick="consultarTramite()">Buscar</button>
+    <p id="resultadoBusqueda"></p>
+
+    <h2>Filtrar por Estado</h2>
+    <select id="filtroEstado" onchange="filtrarEstado()">
+    <option value="Todos">Todos</option>
+    <option value="Pendiente">Pendiente</option>
+    <option value="En proceso">En proceso</option>
+    <option value="Finalizado">Finalizado</option>
+    </select>
+
+    <h2>Lista de Trámites</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Ciudadano</th>
+                <th>Trámite</th>
+                <th>Descripción</th>
+                <th>Prioridad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaTramites">
+
+        </tbody>
+    </table>
+
+    <h2>Bitácora</h2>
+    <ul id="bitacora">
+    </ul>
+
+    <br>
+    <button onclick="exportarCSV()">
+        Exportar CSV
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
